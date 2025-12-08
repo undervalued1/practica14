@@ -1,0 +1,112 @@
+﻿<Page x:Class="WPF_praktikaa7.Pages.InterestGroupsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:WPF_praktikaa7.Pages"
+      xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+      mc:Ignorable="d" 
+      Title="Группы интересов">
+
+    <Grid Background="{DynamicResource BackgroundForm}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Панель кнопок -->
+        <materialDesign:Card Grid.Row="0" 
+                            Margin="16,16,16,8"
+                            UniformCornerRadius="8"
+                            Background="{DynamicResource CardBackground}">
+            <StackPanel Orientation="Horizontal" 
+                       HorizontalAlignment="Center"
+                       Height="auto">
+
+                <Button Click="AddGroup_Click"
+                       Content="Добавить группу"
+                       Style="{StaticResource PrimaryButton}"
+                       Margin="8,0"/>
+
+                <Button Click="EditGroup_Click"
+                       Content="Редактировать"
+                       Style="{StaticResource PrimaryButton}"
+                       Margin="8,0"/>
+
+                <Button Click="ViewMembers_Click"
+                       Content="Участники"
+                       Style="{StaticResource PrimaryButton}"
+                       Margin="8,0"/>
+
+                <Button Click="RemoveGroup_Click"
+                       Content="Удалить"
+                       Style="{StaticResource PrimaryButton}"
+                       Margin="8,0"/>
+
+                <Button Click="Back_Click"
+                       Content="Назад"
+                       Style="{StaticResource SecondaryButton}"
+                       Margin="8,0"/>
+            </StackPanel>
+        </materialDesign:Card>
+
+        <!-- Список групп -->
+        <materialDesign:Card Grid.Row="1"
+                            Margin="16,8,16,16"
+                            UniformCornerRadius="8"
+                            Background="{DynamicResource CardBackground}">
+            <ListView x:Name="GroupsListView"
+                      MouseDoubleClick="EditGroup_Click"
+                      materialDesign:ListBoxItemAssist.ShowSelection="True"
+                      ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                      ScrollViewer.VerticalScrollBarVisibility="Auto"
+                      BorderThickness="0"
+                      Background="Transparent">
+
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <materialDesign:Card Margin="8,4" 
+                                            UniformCornerRadius="6"
+                                            Background="{DynamicResource CardBackground}">
+                            <Grid Margin="12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <!-- Иконка группы -->
+                                <materialDesign:PackIcon Grid.Column="0"
+                                                        Kind="AccountGroup" 
+                                                        Width="32" 
+                                                        Height="32"
+                                                        Foreground="{DynamicResource PrimaryHueMidBrush}"
+                                                        Margin="0,0,12,0"/>
+
+                                <!-- Информация -->
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock Text="{Binding Title}" 
+                                               FontSize="16" 
+                                               FontWeight="SemiBold"
+                                               Foreground="{DynamicResource TitleForeground}"/>
+                                    <TextBlock Text="{Binding Description}"
+                                               FontSize="14"
+                                               Foreground="{DynamicResource SecondaryTextForeground}"
+                                               TextWrapping="Wrap"
+                                               Margin="0,4,0,0"/>
+                                </StackPanel>
+                            </Grid>
+                        </materialDesign:Card>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+
+                <ListView.ItemContainerStyle>
+                    <Style TargetType="ListViewItem" BasedOn="{StaticResource MaterialDesignListBoxItem}">
+                        <Setter Property="Margin" Value="8,2"/>
+                        <Setter Property="BorderThickness" Value="0"/>
+                        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                    </Style>
+                </ListView.ItemContainerStyle>
+            </ListView>
+        </materialDesign:Card>
+    </Grid>
+</Page>

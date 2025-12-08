@@ -1,0 +1,41 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Темная тема -->
+    <SolidColorBrush x:Key="BackgroundForm" Color="#1E2A32"/>
+    <SolidColorBrush x:Key="ForegroundText" Color="#E4E8EB"/>
+    <SolidColorBrush x:Key="AccentColor" Color="#4FC3C7"/>
+
+    <!-- Текстовые элементы -->
+    <SolidColorBrush x:Key="TitleForeground" Color="#D6F4FF"/>
+    <SolidColorBrush x:Key="SecondaryTextForeground" Color="#A1B4BF"/>
+
+    <!-- Кнопки -->
+    <SolidColorBrush x:Key="PrimaryButtonBackground" Color="#33B8B1"/>
+    <SolidColorBrush x:Key="PrimaryButtonForeground" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="DangerButtonBackground" Color="#E65A4F"/>
+    <SolidColorBrush x:Key="DangerButtonForeground" Color="#FFFFFF"/>
+
+    <!-- Поля ввода -->
+    <SolidColorBrush x:Key="TextBoxBackground" Color="#324650"/>
+    <SolidColorBrush x:Key="TextBoxBorder" Color="#3C4D55"/>
+    <SolidColorBrush x:Key="TextBoxFocusedBorder" Color="#4FC3C7"/>
+    <SolidColorBrush x:Key="TextBoxForeground" Color="#E4E8EB"/>
+
+    <!-- Карточки и панели -->
+    <SolidColorBrush x:Key="CardBackground" Color="#2A3C46"/>
+    <SolidColorBrush x:Key="CardBorder" Color="#3C4D55"/>
+
+    <!-- ListView -->
+    <SolidColorBrush x:Key="ListViewBackground" Color="#2A3C46"/>
+    <SolidColorBrush x:Key="ListViewBorder" Color="#3C4D55"/>
+    <SolidColorBrush x:Key="ListViewItemHover" Color="#324650"/>
+    <SolidColorBrush x:Key="ListViewItemSelected" Color="#33B8B1"/>
+    <SolidColorBrush x:Key="ListViewForeground" Color="#E4E8EB"/>
+
+    <!-- Валидация -->
+    <SolidColorBrush x:Key="ErrorBackground" Color="#3B1E1E"/>
+    <SolidColorBrush x:Key="ErrorBorder" Color="#FFB3B3"/>
+    <SolidColorBrush x:Key="ErrorForeground" Color="#FFB3B3"/>
+
+</ResourceDictionary>

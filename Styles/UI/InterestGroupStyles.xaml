@@ -1,0 +1,71 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes">
+
+    <!-- Стиль для карточки группы -->
+    <Style x:Key="InterestGroupCard" TargetType="materialDesign:Card">
+        <Setter Property="Margin" Value="8,4"/>
+        <Setter Property="UniformCornerRadius" Value="6"/>
+        <Setter Property="Background" Value="{DynamicResource CardBackground}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderColor}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+    </Style>
+
+    <!-- Стиль для карточки участника -->
+    <Style x:Key="MemberCard" TargetType="materialDesign:Card">
+        <Setter Property="Margin" Value="8,4"/>
+        <Setter Property="UniformCornerRadius" Value="6"/>
+        <Setter Property="Background" Value="{DynamicResource CardBackground}"/>
+    </Style>
+
+    <!-- Стиль для иконки группы -->
+    <Style x:Key="GroupIcon" TargetType="materialDesign:PackIcon">
+        <Setter Property="Width" Value="32"/>
+        <Setter Property="Height" Value="32"/>
+        <Setter Property="Foreground" Value="{DynamicResource PrimaryHueMidBrush}"/>
+        <Setter Property="Margin" Value="0,0,12,0"/>
+    </Style>
+
+    <!-- Стиль для заголовка группы -->
+    <Style x:Key="GroupTitle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="16"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="{DynamicResource PrimaryHueMidForegroundBrush}"/>
+    </Style>
+
+    <!-- Стиль для описания группы -->
+    <Style x:Key="GroupDescription" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="Foreground" Value="{DynamicResource MaterialDesignBodyLight}"/>
+        <Setter Property="Margin" Value="0,4,0,0"/>
+        <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+
+    <!-- Стиль для статистики группы -->
+    <Style x:Key="GroupStats" TargetType="StackPanel">
+        <Setter Property="Orientation" Value="Horizontal"/>
+        <Setter Property="Margin" Value="0,8,0,0"/>
+    </Style>
+
+    <!-- Стиль для иконки статистики -->
+    <Style x:Key="StatIcon" TargetType="materialDesign:PackIcon">
+        <Setter Property="Width" Value="14"/>
+        <Setter Property="Height" Value="14"/>
+        <Setter Property="Foreground" Value="{DynamicResource MaterialDesignBodyLight}"/>
+    </Style>
+
+    <!-- Стиль для текста статистики -->
+    <Style x:Key="StatText" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="Foreground" Value="{DynamicResource MaterialDesignBodyLight}"/>
+        <Setter Property="Margin" Value="4,0,16,0"/>
+    </Style>
+
+    <!-- Стиль для кнопки управления ролью -->
+    <Style x:Key="RoleToggleButton" TargetType="Button">
+        <Setter Property="HorizontalAlignment" Value="Right"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="Padding" Value="12,4"/>
+    </Style>
+
+</ResourceDictionary>

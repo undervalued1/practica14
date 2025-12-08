@@ -1,0 +1,30 @@
+﻿<Application x:Class="WPF_praktikaa7.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             xmlns:local="clr-namespace:WPF_praktikaa7" xmlns:converters="clr-namespace:WPF_praktikaa7.Converters"
+             StartupUri="MainWindow.xaml">
+
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <!-- Material Design Defaults (базовые стили) -->
+                <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesign3.Defaults.xaml" />
+
+                <!-- UI Components -->
+                <ResourceDictionary Source="Styles/UI/InterestGroupStyles.xaml"/>
+                <ResourceDictionary Source="Styles/UI/Button.xaml"/>
+                <ResourceDictionary Source="Styles/UI/TextBox.xaml"/>
+                <ResourceDictionary Source="Styles/UI/AddButton.xaml"/>
+                <ResourceDictionary Source="Styles/UI/DeleteButton.xaml"/>
+                <ResourceDictionary Source="Styles/UI/Label.xaml"/>
+                <ResourceDictionary Source="Styles/UI/ComboBox.xaml"/>
+                <ResourceDictionary Source="Styles/UI/DatePicker.xaml"/>
+                <ResourceDictionary Source="Styles/UI/Panel.xaml"/>
+                <ResourceDictionary Source="Styles/UI/MainMenu.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <converters:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+        </ResourceDictionary>
+       
+    </Application.Resources>
+</Application>

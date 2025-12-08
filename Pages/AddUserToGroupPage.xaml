@@ -1,0 +1,57 @@
+﻿<Page x:Class="WPF_praktikaa7.Pages.AddUserToGroupPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:WPF_praktikaa7.Pages"
+      xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+      mc:Ignorable="d" 
+      Title="Добавление в группу">
+
+    <Grid Background="{DynamicResource MaterialDesignPaper}">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="16">
+            <materialDesign:Card  UniformCornerRadius="8" HorizontalAlignment="Center">
+                <StackPanel Margin="32">
+                    <!-- Заголовок -->
+                    <TextBlock Text="Добавление участника"
+                               Style="{StaticResource SectionHeader}"/>
+
+                    <!-- Поля формы -->
+                    <StackPanel Margin="0,16,0,0">
+                        <!-- Выбор пользователя -->
+                        <ComboBox x:Name="UsersComboBox"
+                                  materialDesign:HintAssist.Hint="Выберите пользователя *"
+                                  Margin="0,0,0,16"/>
+
+                        <!-- Роль в группе -->
+                        <ComboBox x:Name="RoleComboBox"
+                                  materialDesign:HintAssist.Hint="Роль в группе"
+                                  Margin="0,0,0,16">
+                            <ComboBoxItem Content="Участник" Tag="false"/>
+                            <ComboBoxItem Content="Модератор" Tag="true"/>
+                        </ComboBox>
+
+                        <!-- Дата вступления -->
+                        <DatePicker x:Name="JoinedDatePicker"
+                                    materialDesign:HintAssist.Hint="Дата вступления"
+                                    Margin="0,0,0,24"/>
+                    </StackPanel>
+
+                    <!-- Кнопки -->
+                    <StackPanel Orientation="Horizontal" 
+                               HorizontalAlignment="Center"
+                               Margin="0,24,0,0">
+                        <Button Click="Add_Click" 
+                               Content="Добавить"
+                               Style="{StaticResource PrimaryButton}"
+                               Margin="0,0,8,0"/>
+                        <Button Click="Back_Click" 
+                               Content="Назад"
+                               Style="{StaticResource SecondaryButton}"
+                               Margin="8,0,0,0"/>
+                    </StackPanel>
+                </StackPanel>
+            </materialDesign:Card>
+        </ScrollViewer>
+    </Grid>
+</Page>

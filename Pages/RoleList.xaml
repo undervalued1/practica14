@@ -1,0 +1,109 @@
+﻿<Page x:Class="WPF_praktikaa7.Pages.RoleList"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:WPF_praktikaa7.Pages"
+      xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+      mc:Ignorable="d" 
+      DataContext="{Binding RelativeSource={RelativeSource Self}}"
+      Title="Управление ролями">
+
+    <Grid Background="{DynamicResource MaterialDesignPaper}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Панель управления -->
+        <materialDesign:Card Grid.Row="0" 
+                            Margin="16,16,16,8"
+                            UniformCornerRadius="8">
+            <StackPanel Orientation="Horizontal" 
+                       HorizontalAlignment="Center"
+                       Height="64">
+
+                <Button Click="back" 
+                       Content="Назад"
+                       Style="{StaticResource SecondaryButton}"
+                       Margin="8,0"/>
+
+                <Button Click="add" 
+                       Content="Добавить роль"
+                       Style="{StaticResource PrimaryButton}"
+                       Margin="8,0"/>
+
+                <Button Click="remove" 
+                       Content="Удалить"
+                       Style="{StaticResource PrimaryButton}"
+                       Margin="8,0"/>
+            </StackPanel>
+        </materialDesign:Card>
+
+        <!-- Список ролей -->
+        <materialDesign:Card Grid.Row="1"
+                            Margin="16,8,16,16"
+                            UniformCornerRadius="8">
+            <ListView ItemsSource="{Binding service.Roles}"
+                      MouseDoubleClick="edit"
+                      SelectedItem="{Binding current}"
+                      materialDesign:ListBoxItemAssist.ShowSelection="True"
+                      ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                      ScrollViewer.VerticalScrollBarVisibility="Auto"
+                      BorderThickness="0"
+                      Background="Transparent">
+
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <materialDesign:Card Margin="8,4" UniformCornerRadius="6">
+                            <Grid Margin="12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <!-- Информация о роли -->
+                                <StackPanel Grid.Column="0">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <materialDesign:PackIcon Kind="ShieldAccount" 
+                                                                 Width="24" 
+                                                                 Height="24"
+                                                                 Foreground="{DynamicResource PrimaryHueMidBrush}"
+                                                                 Margin="0,0,12,0"/>
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Title}"
+                                                       FontSize="16"
+                                                       FontWeight="SemiBold"
+                                                       Foreground="{DynamicResource PrimaryHueMidForegroundBrush}"/>
+                                            <TextBlock Text="{Binding Users.Count, StringFormat={}Пользователей: {0}}"
+                                                       FontSize="13"
+                                                       Foreground="{DynamicResource MaterialDesignBodyLight}"
+                                                       Margin="0,4,0,0"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </StackPanel>
+
+                                <!-- Кнопка просмотра -->
+                                <Button Grid.Column="1" 
+                                       Click="ViewUsers_Click"
+                                       Tag="{Binding}"
+                                       Content="Просмотр"
+                                       Style="{StaticResource SmallButton}"
+                                       HorizontalAlignment="Right"
+                                       VerticalAlignment="Center"/>
+                            </Grid>
+                        </materialDesign:Card>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+
+                <ListView.ItemContainerStyle>
+                    <Style TargetType="ListViewItem" BasedOn="{StaticResource MaterialDesignListBoxItem}">
+                        <Setter Property="Margin" Value="8,2"/>
+                        <Setter Property="BorderThickness" Value="0"/>
+                        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                    </Style>
+                </ListView.ItemContainerStyle>
+            </ListView>
+        </materialDesign:Card>
+    </Grid>
+</Page>
